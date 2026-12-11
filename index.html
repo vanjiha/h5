@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고등학교 정보 | III. 알고리즘과 프로그래밍 시험 대비 마스터 허브</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    code, pre, .font-code { font-family: 'Fira Code', monospace; }
+    .code-line-active {
+      background-color: rgba(99, 102, 241, 0.22);
+      border-left: 3px solid #6366f1;
+    }
+    .dark .code-line-active {
+      background-color: rgba(129, 140, 248, 0.25);
+      border-left: 3px solid #818cf8;
+    }
+    /* Custom scrollbar for code & tables */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+          III
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">알고리즘과 프로그래밍</h1>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+              시험범위: 01 ~ 05단원 (06·07 제외)
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">고등학교 정보 지필평가 완벽 대비 인터랙티브 학습 허브</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+          <span class="text-slate-500 dark:text-slate-400">학습 진도</span>
+          <span id="header-progress-text" class="font-bold text-indigo-600 dark:text-indigo-400">0 / 5 완료</span>
+        </div>
+        <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="다크/라이트 모드 전환">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-50/80 dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 py-2 whitespace-nowrap" id="nav-tabs">
+        <button data-tab="dashboard" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>📊</span> 대시보드
+        </button>
+        <button data-tab="unit1" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>01</span> 문제 분해와 모델링
+        </button>
+        <button data-tab="unit2" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>02</span> 알고리즘
+        </button>
+        <button data-tab="unit3" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>03</span> 프로그래밍의 이해
+        </button>
+        <button data-tab="unit4" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>04</span> 제어 구조의 응용
+        </button>
+        <button data-tab="unit5" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>05</span> 함수와 라이브러리
+        </button>
+        <button data-tab="exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
+          <span>📝</span> 실전 모의고사 (16문항)
+        </button>
+        <button data-tab="wrong" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          <span>📌</span> 오답 노트 <span id="wrong-badge" class="px-1.5 py-0.5 text-xs rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-200">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 0: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 text-white p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
+              <span>🎯 2학기 지필평가 핵심 대비</span>
+              <span>•</span>
+              <span>교과서 76~137쪽 & 기출 완벽 반영</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">III. 알고리즘과 프로그래밍 마스터 허브</h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              시험 범위인 <strong>01. 문제 분해와 모델링</strong>부터 <strong>05. 함수와 라이브러리</strong>까지 핵심 개념을 시각적 시뮬레이터로 직접 실행해보고, 기출·변형 16문항 모의고사로 실전 감각을 완성하세요!
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-300/30 text-emerald-100 font-medium">✓ 포함: 01~05 중단원 전체</span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-400/20 border border-rose-300/30 text-rose-100 font-medium">✕ 제외: 06. 객체지향 / 07. 창의 융합</span>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 min-w-[260px] space-y-3">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-indigo-100">전체 개념 학습 달성률</span>
+              <span id="dash-percent" class="font-extrabold text-xl">0%</span>
+            </div>
+            <div class="w-full h-3 bg-indigo-950/50 rounded-full overflow-hidden">
+              <div id="dash-progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 text-center">
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <div class="text-xs text-indigo-200">최고 모의고사 점수</div>
+                <div id="dash-best-score" class="text-lg font-extrabold mt-0.5">미응시</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <div class="text-xs text-indigo-200">복습 필요 오답</div>
+                <div id="dash-wrong-count" class="text-lg font-extrabold mt-0.5">0문항</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit Cards Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">📚 시험 범위 중단원별 학습 현황 & 시뮬레이터 바로가기</h3>
+          <button onclick="resetAllProgress()" class="text-xs text-slate-500 hover:text-rose-600 underline">학습 기록 초기화</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="dashboard-unit-cards">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Exam Checklist -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+          <span>⚡</span> 시험 직전 반드시 확인해야 할 핵심 출제 포인트 TOP 5
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="font-bold text-indigo-600 dark:text-indigo-400">01. 모델링 비교:</span>
+            <span class="text-slate-700 dark:text-slate-300"> <strong>트리</strong>는 계층적 구조이며 <strong>사이클이 없고</strong>, <strong>그래프</strong>는 노드와 간선으로 연결되며 <strong>사이클이 발생</strong>할 수 있습니다.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="font-bold text-indigo-600 dark:text-indigo-400">02. 정렬 & 탐색:</span>
+            <span class="text-slate-700 dark:text-slate-300"> 위인 5명 기준 버블 정렬(비교 10, <strong>교환 8</strong>) vs 선택 정렬(비교 10, <strong>교환 2</strong>). 이진 탐색은 <strong>정렬된 데이터</strong> 필수!</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="font-bold text-indigo-600 dark:text-indigo-400">03. 리스트 인덱싱 & 파일:</span>
+            <span class="text-slate-700 dark:text-slate-300"> 2차원 리스트 <code>code[행][열]</code>은 0번부터 시작하며, 파일 입출력은 <code>open() → write()/read() → close()</code> 순서를 지킵니다.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="font-bold text-indigo-600 dark:text-indigo-400">04 & 05. 제어 구조 & Pandas:</span>
+            <span class="text-slate-700 dark:text-slate-300"> <code>elif</code> 조건 범위 판정 주의! 문자열 압축(RLE) 루프 종료 처리 및 <code>df["day"].str[5:]</code> 슬라이싱 결과를 정확히 추적하세요.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: UNIT 01 ==================== -->
+    <section id="tab-unit1" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">중단원 01 • 교과서 78~85쪽</span>
+          <h2 class="text-2xl font-extrabold mt-1">문제 분해와 모델링</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">복잡한 문제를 이해하고 핵심 요소를 추출하여 표·트리·그래프로 구조화하는 과정을 학습합니다.</p>
+        </div>
+        <button onclick="toggleUnitComplete('unit1')" id="btn-complete-unit1" class="px-4 py-2.5 rounded-xl font-semibold text-sm border transition self-start sm:self-center">
+          학습 완료 체크
+        </button>
+      </div>
+
+      <!-- Concepts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 flex items-center justify-center font-bold">1</div>
+          <h3 class="font-bold text-lg">문제 분석 단계</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>현재 상태와 목표 상태 정의:</strong> 출발점과 도달해야 할 최종 결과를 명확히 파악합니다.</li>
+            <li><strong>요구 사항과 제약 조건 파악:</strong> 해결 시 반드시 만족해야 할 조건과 제한 사항을 찾습니다.</li>
+            <li class="text-amber-700 dark:text-amber-300 font-medium">※ 주의: 표·트리·그래프로 구조화하는 작업은 [문제 분석]이 아닌 <strong>[모델링]</strong> 단계입니다!</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 flex items-center justify-center font-bold">2</div>
+          <h3 class="font-bold text-lg">추상화와 문제 분해</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>추상화(Abstraction):</strong> 복잡한 문제에서 불필요한 세부 정보를 제거하고 핵심 요소만 추출해 단순화하는 과정(예: 지하철 노선도).</li>
+            <li><strong>핵심 요소 추출:</strong> 문제 해결 목적에 따라 추출 기준이 달라질 수 있습니다.</li>
+            <li class="text-amber-700 dark:text-amber-300 font-medium">※ 문제 분해 시 <strong>문제 사이의 관계나 순서를 반드시 고려</strong>해야 하며, 너무 작게 분해하면 통합이 어려워집니다.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-600 dark:text-violet-300 flex items-center justify-center font-bold">3</div>
+          <h3 class="font-bold text-lg">모델링 (표 · 트리 · 그래프)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                  <th class="p-2 rounded-tl-lg">특징 질문</th>
+                  <th class="p-2 text-center">표</th>
+                  <th class="p-2 text-center">트리</th>
+                  <th class="p-2 text-center rounded-tr-lg">그래프</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="p-2">노드와 간선 사용?</td>
+                  <td class="p-2 text-center text-rose-500 font-bold">X</td>
+                  <td class="p-2 text-center text-emerald-600 font-bold">O</td>
+                  <td class="p-2 text-center text-emerald-600 font-bold">O</td>
+                </tr>
+                <tr>
+                  <td class="p-2">계층적 데이터 표현?</td>
+                  <td class="p-2 text-center text-rose-500 font-bold">X</td>
+                  <td class="p-2 text-center text-emerald-600 font-bold">O</td>
+                  <td class="p-2 text-center text-rose-500 font-bold">X</td>
+                </tr>
+                <tr>
+                  <td class="p-2">사이클(순환) 발생?</td>
+                  <td class="p-2 text-center text-rose-500 font-bold">X</td>
+                  <td class="p-2 text-center text-rose-500 font-bold">X</td>
+                  <td class="p-2 text-center text-emerald-600 font-bold">O</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 1: 120 Prime Factorization Tree & Modeling OX -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 120 Tree -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg flex items-center gap-2">🌳 인터랙티브 실습: 정수 120 소인수분해 트리</h3>
+            <button onclick="resetFactorTree()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">초기화</button>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            정수 120을 가장 작은 소수로 나누어가며 트리 형태로 분해하는 문제입니다. 빈칸(5곳)에 알맞은 숫자를 입력하고 채점해 보세요!
+          </p>
+
+          <!-- Tree Diagram -->
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-5 rounded-xl flex flex-col items-center select-none font-code text-sm">
+            <!-- Level 0 -->
+            <div class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white font-bold shadow">120</div>
+            <div class="w-32 h-5 border-t-2 border-x-2 border-slate-400 dark:border-slate-500 mt-1"></div>
+            <!-- Level 1 -->
+            <div class="flex items-center justify-between w-40">
+              <span class="px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 font-bold">2</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold">60</span>
+            </div>
+            <!-- Branch from 60 -->
+            <div class="w-32 h-5 border-t-2 border-x-2 border-slate-400 dark:border-slate-500 ml-24 mt-1"></div>
+            <!-- Level 2 -->
+            <div class="flex items-center justify-between w-40 ml-24">
+              <input id="tree-b1" type="number" placeholder="?" class="w-14 text-center py-1 rounded-lg border-2 border-indigo-400 bg-white dark:bg-slate-900 font-bold focus:outline-none" />
+              <span class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold">30</span>
+            </div>
+            <!-- Branch from 30 -->
+            <div class="w-32 h-5 border-t-2 border-x-2 border-slate-400 dark:border-slate-500 ml-44 mt-1"></div>
+            <!-- Level 3 -->
+            <div class="flex items-center justify-between w-40 ml-44">
+              <input id="tree-b2" type="number" placeholder="?" class="w-14 text-center py-1 rounded-lg border-2 border-indigo-400 bg-white dark:bg-slate-900 font-bold focus:outline-none" />
+              <input id="tree-b3" type="number" placeholder="?" class="w-14 text-center py-1 rounded-lg border-2 border-indigo-400 bg-white dark:bg-slate-900 font-bold focus:outline-none" />
+            </div>
+            <!-- Branch from 15 -->
+            <div class="w-28 h-5 border-t-2 border-x-2 border-slate-400 dark:border-slate-500 ml-60 mt-1"></div>
+            <!-- Level 4 -->
+            <div class="flex items-center justify-between w-36 ml-60">
+              <input id="tree-b4" type="number" placeholder="?" class="w-14 text-center py-1 rounded-lg border-2 border-indigo-400 bg-white dark:bg-slate-900 font-bold focus:outline-none" />
+              <input id="tree-b5" type="number" placeholder="?" class="w-14 text-center py-1 rounded-lg border-2 border-indigo-400 bg-white dark:bg-slate-900 font-bold focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="checkFactorTree()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+              빈칸 정답 확인
+            </button>
+            <div id="tree-feedback" class="text-sm font-medium"></div>
+          </div>
+        </div>
+
+        <!-- Modeling OX Check -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg flex items-center gap-2">✅ 모델링 & 추상화 OX 즉시 점검</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">중단원 지필 평가 빈출 선지입니다. O 또는 X를 눌러 바로 해설을 확인하세요.</p>
+          <div class="space-y-3" id="unit1-ox-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: UNIT 02 ==================== -->
+    <section id="tab-unit2" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">중단원 02 • 교과서 86~97쪽</span>
+          <h2 class="text-2xl font-extrabold mt-1">알고리즘 (설계 · 정렬 · 탐색)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">효율적인 문제 해결 절차인 알고리즘의 표현 방법과 버블/선택 정렬, 순차/이진 탐색을 시각적으로 비교합니다.</p>
+        </div>
+        <button onclick="toggleUnitComplete('unit2')" id="btn-complete-unit2" class="px-4 py-2.5 rounded-xl font-semibold text-sm border transition self-start sm:self-center">
+          학습 완료 체크
+        </button>
+      </div>
+
+      <!-- Concepts Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-base text-indigo-600 dark:text-indigo-400">1. 알고리즘 효율성 & 표현</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><strong>효율성 기준:</strong> 수행 시간(시간 복잡도)이 짧고, 기억 장소 사용량(공간 복잡도)이 적을수록 효율적입니다.</li>
+            <li><strong>표현 방법:</strong> 자연어, 순서도(도형과 화살표), <strong>의사 코드</strong>(특정 프로그래밍 언어 문법을 엄격히 지킬 필요 없음).</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-base text-indigo-600 dark:text-indigo-400">2. 정렬 알고리즘 비교</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><strong>버블 정렬:</strong> 인접한 두 데이터를 비교해 순서가 다르면 즉시 교환. 데이터가 5개일 때 비교 10회, 교환은 상태에 따라 다름.</li>
+            <li><strong>선택 정렬:</strong> 최솟값(또는 최댓값)을 찾아 맨 앞 원소와 단계당 최대 1회 교환. 교환 횟수가 적음!</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-base text-indigo-600 dark:text-indigo-400">3. 탐색 알고리즘 비교</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><strong>순차 탐색:</strong> 정렬 여부와 상관없이 처음부터 차례대로 비교. 데이터 수(N)에 비례해 탐색 시간이 <strong>선형 증가</strong>.</li>
+            <li><strong>이진 탐색:</strong> 반드시 <strong>정렬된 데이터</strong>에서만 가능! 중간값과 비교해 탐색 범위를 절반씩 줄임.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator: 5 Great Koreans Sorting -->
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">기출 핵심 시뮬레이터</span>
+            <h3 class="text-lg font-extrabold mt-1">한국을 빛낸 5명의 위인 오름차순 정렬 시뮬레이터</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              초기 배열: <strong>[정약용, 문익점, 대조영, 이순신, 김유신]</strong> → 가나다순 오름차순 정렬 시 비교·교환 횟수를 단계별로 추적합니다.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl">
+            <button id="sort-mode-bubble" onclick="setSortAlgo('bubble')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow transition">
+              버블 정렬 (비교 10 / 교환 8)
+            </button>
+            <button id="sort-mode-selection" onclick="setSortAlgo('selection')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 transition">
+              선택 정렬 (비교 10 / 교환 2)
+            </button>
+          </div>
+        </div>
+
+        <!-- Counters & Step Info -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+            <div class="text-xs text-slate-500 dark:text-slate-400">진행 단계</div>
+            <div id="sort-step-label" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0 / 10</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-center">
+            <div class="text-xs text-blue-600 dark:text-blue-300">누적 비교 횟수</div>
+            <div id="sort-comp-count" class="text-lg font-extrabold text-blue-700 dark:text-blue-200 mt-0.5">0회</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-center">
+            <div class="text-xs text-rose-600 dark:text-rose-300">누적 교환 횟수</div>
+            <div id="sort-swap-count" class="text-lg font-extrabold text-rose-700 dark:text-rose-200 mt-0.5">0회</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-center">
+            <div class="text-xs text-emerald-600 dark:text-emerald-300">정렬 확정 원소</div>
+            <div id="sort-fixed-count" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-200 mt-0.5">0개</div>
+          </div>
+        </div>
+
+        <!-- Array Cards Visualization -->
+        <div class="py-6 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+          <div id="sort-cards-container" class="flex flex-wrap justify-center gap-3 sm:gap-5">
+            <!-- Cards rendered by JS -->
+          </div>
+          <p id="sort-step-desc" class="text-center text-sm font-medium text-slate-700 dark:text-slate-200 mt-5">
+            초기 상태입니다. '다음 단계' 또는 '자동 재생' 버튼을 눌러 비교 및 교환 과정을 확인하세요.
+          </p>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="resetSortSim()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition">
+            ⏮ 처음으로
+          </button>
+          <button onclick="prevSortStep()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition">
+            ◀ 이전 단계
+          </button>
+          <button id="sort-play-btn" onclick="toggleAutoPlaySort()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow transition">
+            ▶ 자동 재생
+          </button>
+          <button onclick="nextSortStep()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow transition">
+            다음 단계 ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator 2: Sequential vs Binary Search -->
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold">🔍 순차 탐색 vs 이진 탐색 비교 시뮬레이터</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">정렬된 9개의 숫자 배열에서 목표 숫자를 찾을 때 두 알고리즘의 탐색 횟수 차이를 직접 확인하세요.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold">찾을 값:</label>
+            <select id="search-target-select" onchange="runSearchComparison()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold">
+              <option value="7">7 (맨 앞)</option>
+              <option value="23">23</option>
+              <option value="41">41 (중앙)</option>
+              <option value="78" selected>78 (뒤쪽)</option>
+              <option value="95">95 (맨 끝)</option>
+              <option value="60">60 (존재하지 않음)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="search-comparison-result">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: UNIT 03 ==================== -->
+    <section id="tab-unit3" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">중단원 03 • 교과서 98~111쪽</span>
+          <h2 class="text-2xl font-extrabold mt-1">프로그래밍의 이해 (변수 · 자료형 · 연산자 · 파일 · 리스트)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">파이썬 기초 문법, 자료형 구분, 연산자 우선순위, 파일 입출력 순서, 2차원 리스트 인덱싱을 실습합니다.</p>
+        </div>
+        <button onclick="toggleUnitComplete('unit3')" id="btn-complete-unit3" class="px-4 py-2.5 rounded-xl font-semibold text-sm border transition self-start sm:self-center">
+          학습 완료 체크
+        </button>
+      </div>
+
+      <!-- Concepts Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">1. 변수명 작성 규칙</h3>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+            <li>영문자, 숫자, 밑줄(<code>_</code>) 사용 가능</li>
+            <li><strong>숫자로 시작 불가</strong> (예: <code>221B</code> ❌)</li>
+            <li><strong>예약어 사용 불가</strong> (예: <code>if</code>, <code>for</code>, <code>True</code> ❌)</li>
+            <li>대소문자 구분 (<code>LOL</code>, <code>phone_number</code> ⭕)</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">2. 기본 자료형 (Data Type)</h3>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+            <li><strong>정수형(int):</strong> <code>345100</code>, <code>-5</code></li>
+            <li><strong>실수형(float):</strong> <code>165.7</code>, <code>3.0</code></li>
+            <li><strong>문자열(str):</strong> <code>"01012345678"</code> (따옴표!)</li>
+            <li><strong>불형(bool):</strong> <code>True</code>, <code>False</code> (첫 글자 대문자)</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">3. 주요 연산자</h3>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+            <li><strong>산술:</strong> <code>//</code>(몫), <code>%</code>(나머지), <code>**</code>(거듭제곱)</li>
+            <li><strong>비교:</strong> <code>==</code>, <code>!=</code>, <code>&gt;=</code>, <code>&lt;=</code> → 결과는 <code>bool</code></li>
+            <li><strong>논리:</strong> <code>and</code>(모두 참), <code>or</code>(하나라도 참), <code>not</code></li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">4. 파일 입출력 순서</h3>
+          <ol class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-decimal pl-4">
+            <li><code>f = open("hello.txt", "w")</code> (열기: 'w' 쓰기, 'r' 읽기, 'a' 추가)</li>
+            <li><code>f.write("안녕!")</code> (기록/읽기)</li>
+            <li><code>f.close()</code> (닫기 필수!)</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Interactive Labs: Variable Validator & 2D List Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Variable Name Tester -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg">🏷️ 파이썬 변수명 유효성 판별기</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">변수명을 직접 입력하거나 아래 기출 예시 버튼을 눌러 사용 가능 여부를 확인해 보세요.</p>
+          <div class="flex gap-2">
+            <input id="var-test-input" type="text" placeholder="예: phone_number, 221B, if" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-code text-sm focus:outline-none focus:border-indigo-500" />
+            <button onclick="validatePythonVar()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">판별하기</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="quickVarTest('if')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-code hover:bg-indigo-100 dark:hover:bg-indigo-900">if</button>
+            <button onclick="quickVarTest('221B')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-code hover:bg-indigo-100 dark:hover:bg-indigo-900">221B</button>
+            <button onclick="quickVarTest('LOL')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-code hover:bg-indigo-100 dark:hover:bg-indigo-900">LOL</button>
+            <button onclick="quickVarTest('phone_number')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-code hover:bg-indigo-100 dark:hover:bg-indigo-900">phone_number</button>
+            <button onclick="quickVarTest('my var')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-code hover:bg-indigo-100 dark:hover:bg-indigo-900">my var</button>
+            <button onclick="quickVarTest('_score1')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-code hover:bg-indigo-100 dark:hover:bg-indigo-900">_score1</button>
+          </div>
+          <div id="var-test-result" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-600 dark:text-slate-300">
+            판별 결과가 여기에 표시됩니다.
+          </div>
+        </div>
+
+        <!-- 2D List Index Explorer -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg">🧩 2차원 리스트 인덱스 클릭 탐색기</h3>
+            <button onclick="clear2DSelection()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">선택 비우기</button>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            표의 칸을 클릭하면 <code>code[행][열]</code> 표현식과 문자열 결합(<code>+</code>) 결과가 만들어집니다.
+            <button onclick="presetSunCode()" class="ml-1 text-indigo-600 dark:text-indigo-400 font-bold underline">기출 예시(SUN) 실행</button>
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-center font-code text-sm border-collapse" id="grid-2d-table">
+              <!-- Rendered by JS -->
+            </table>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-code text-xs sm:text-sm space-y-1">
+            <div class="text-slate-400"># 선택된 인덱스 결합 코드</div>
+            <div id="grid-2d-expr" class="text-indigo-300">print( )</div>
+            <div class="text-emerald-400 font-bold pt-1">실행 결과: <span id="grid-2d-output">""</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: UNIT 04 ==================== -->
+    <section id="tab-unit4" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">중단원 04 • 교과서 112~125쪽</span>
+          <h2 class="text-2xl font-extrabold mt-1">제어 구조의 응용 (조건문 · 반복문 · 중첩 구조)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1"><code>if-elif-else</code> 분기 판정과 <code>for</code> 반복문을 활용한 문자열 압축(RLE) 알고리즘의 변수 변화를 단계별로 추적합니다.</p>
+        </div>
+        <button onclick="toggleUnitComplete('unit4')" id="btn-complete-unit4" class="px-4 py-2.5 rounded-xl font-semibold text-sm border transition self-start sm:self-center">
+          학습 완료 체크
+        </button>
+      </div>
+
+      <!-- Interactive Tracer 1: Blood Pressure -->
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">중단원 지필평가 1번 완벽 분석</span>
+            <h3 class="text-lg font-bold mt-1">🩺 혈압 판정 조건문(if-elif-else) 분기 트레이서</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">수축기 혈압(<code>a</code>)과 이완기 혈압(<code>b</code>)을 입력하거나 기출 보기를 클릭해 어떤 조건문에서 참(True)이 되는지 확인하세요.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="bp-a" type="number" value="139" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-code text-sm text-center" />
+            <input id="bp-b" type="number" value="92" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-code text-sm text-center" />
+            <button onclick="traceBloodPressure()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">실행 추적</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="text-slate-500 py-1">기출 선지 빠른 테스트:</span>
+          <button onclick="setBP(110, 75)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 font-code">① 110 75</button>
+          <button onclick="setBP(128, 80)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 font-code">② 128 80 (주의!)</button>
+          <button onclick="setBP(135, 88)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 font-code">③ 135 88</button>
+          <button onclick="setBP(139, 92)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-200 font-bold font-code">④ 139 92 (함정 선지!)</button>
+          <button onclick="setBP(140, 105)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 font-code">⑤ 140 105</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div class="bg-slate-900 text-slate-100 p-4 rounded-xl font-code text-xs sm:text-sm space-y-1 overflow-x-auto" id="bp-code-view">
+            <!-- Rendered by JS -->
+          </div>
+          <div id="bp-explanation" class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 text-sm space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Tracer 2: String Compression (RLE) -->
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">중단원 지필평가 2번 핵심 코드</span>
+            <h3 class="text-lg font-bold mt-1">🗜️ 문자열 압축(RLE) 반복문 변수 변화 추적기</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400"><code>aaabbbbc</code>가 <code>a3b4c1</code>로 압축될 때 매 반복마다 <code>i</code>, <code>x[i]</code>, <code>cnt</code>, <code>result</code> 값을 추적합니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="rle-input-select" onchange="initRLETracer()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-code text-sm">
+              <option value="aaabbbbc">예시 1: aaabbbbc</option>
+              <option value="aaabbbbaaaaac">예시 2: aaabbbbaaaaac</option>
+              <option value="aabcc">예시 3: aabcc</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-slate-900 text-slate-100 p-4 rounded-xl font-code text-xs leading-relaxed overflow-x-auto">
+<pre>01 x = input()
+02 result = ""
+03 cnt = 1
+04 for i in range(1, len(x)):
+05     if x[i] == x[i-1]:
+06         cnt = cnt + 1
+07     else:
+08         <span class="text-amber-300 font-bold">result = result + x[i-1] + str(cnt)  # (가)</span>
+09         cnt = 1
+10     if i == (len(x) - 1):
+11         <span class="text-emerald-300 font-bold">result = result + x[i] + str(cnt)    # (나)</span>
+12 print(result)</pre>
+          </div>
+
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 font-code">
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">i</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">x[i-1] vs x[i]</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">조건 분기</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">cnt</th>
+                  <th class="p-2 border border-slate-200 dark:border-slate-700">result</th>
+                </tr>
+              </thead>
+              <tbody id="rle-trace-tbody" class="font-code divide-y divide-slate-200 dark:divide-slate-800">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: UNIT 05 ==================== -->
+    <section id="tab-unit5" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">중단원 05 • 교과서 126~137쪽</span>
+          <h2 class="text-2xl font-extrabold mt-1">함수와 라이브러리 (def · 표준 라이브러리 · Pandas)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">사용자 정의 함수 호출과 반환값, 코드 버그 디버깅, 그리고 <code>pandas</code> 데이터 분석 메서드를 실습합니다.</p>
+        </div>
+        <button onclick="toggleUnitComplete('unit5')" id="btn-complete-unit5" class="px-4 py-2.5 rounded-xl font-semibold text-sm border transition self-start sm:self-center">
+          학습 완료 체크
+        </button>
+      </div>
+
+      <!-- Concepts Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-base text-indigo-600 dark:text-indigo-400">1. 사용자 정의 함수 구조</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><code>def 함수명(매개변수):</code> 형태로 정의하며, 반드시 호출해야 실행됩니다.</li>
+            <li><code>return</code>은 결과값을 호출한 곳으로 되돌려주고 함수를 종료합니다. (예: <code>s = ft(a, b)</code>)</li>
+            <li>함수 내부에서 만든 변수는 <strong>지역 변수</strong>로 함수 밖에서 직접 접근할 수 없습니다.</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-base text-indigo-600 dark:text-indigo-400">2. 표준 라이브러리 활용</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><code>math</code>: 수학 함수 제공 (<code>sqrt()</code>, <code>ceil()</code>, <code>floor()</code>, <code>pi</code>)</li>
+            <li><code>random</code>: 난수 생성 (<code>randint(a, b)</code>, <code>choice()</code>)</li>
+            <li><code>turtle</code>: 그래픽 거북이 이동 및 도형 그리기</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-base text-indigo-600 dark:text-indigo-400">3. Pandas 데이터 분석</h3>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><code>pd.read_csv("파일.csv")</code>: CSV 파일을 읽어 데이터프레임(DataFrame) 생성</li>
+            <li><code>df["day"].str[5:]</code>: 문자열의 <strong>5번 인덱스부터 끝까지</strong> 슬라이싱 (예: <code>"2024-02-28" → "02-28"</code>)</li>
+            <li><code>.min()</code> / <code>.max()</code>: 최솟값과 최댓값 추출</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Labs: Vowel Debugger & Pandas Previewer -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Vowel Bug Debugger -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg">🐞 모음 개수 세기 함수 버그 디버거</h3>
+            <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
+              <button id="bug-mode-wrong" onclick="setVowelMode('bug')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">버그 코드 (시험 문제)</button>
+              <button id="bug-mode-fixed" onclick="setVowelMode('fixed')" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 font-bold">수정 코드</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-slate-100 p-4 rounded-xl font-code text-xs leading-relaxed overflow-x-auto">
+<pre>01 def count_vowels(s):
+02     vowels = "aeiouAEIOU"
+03     count = 0
+04     <span id="vowel-bug-line" class="bg-rose-500/30 text-rose-200 px-1 rounded font-bold">for char in vowels:   # ① 문제의 버그 줄!</span>
+05         if char in vowels:  # ②
+06             count += 1      # ③
+07     return count            # ④</pre>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="vowel-test-str" type="text" value="Hello Python" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-code text-sm" />
+            <button onclick="runVowelDebugger()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">실행</button>
+          </div>
+
+          <div id="vowel-debug-output" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-sm space-y-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Pandas DataFrame Simulator -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg">🐼 Pandas 기온 데이터(temp.csv) 단계별 필터링</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">중단원 지필평가 3번 코드의 각 줄이 실행될 때 데이터프레임이 어떻게 변하는지 단계별로 확인하세요.</p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPandasStep(1)" class="pd-step-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">1. read_csv()</button>
+            <button onclick="setPandasStep(2)" class="pd-step-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">2. .str[5:] 슬라이싱</button>
+            <button onclick="setPandasStep(3)" class="pd-step-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">3. &lt;= "02-28" 필터</button>
+            <button onclick="setPandasStep(4)" class="pd-step-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">4. min() / max() 추출</button>
+          </div>
+
+          <div id="pandas-step-code" class="p-3 rounded-xl bg-slate-900 text-emerald-300 font-code text-xs">
+            df = pd.read_csv("temp.csv")
+          </div>
+
+          <div class="overflow-x-auto" id="pandas-table-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PRACTICE EXAM ==================== -->
+    <section id="tab-exam" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">실전 모의고사 • 01~05단원 엄선 16문항</span>
+          <h2 class="text-2xl font-extrabold mt-1">III. 알고리즘과 프로그래밍 실전 지필평가</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">제공된 중단원 평가 및 대단원 마무리 평가 문제 중 시험 범위에 해당하는 16문항을 풀고 즉시 채점해 보세요.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetExam()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold">다시 풀기</button>
+          <button onclick="gradeExam()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow">전체 채점하기</button>
+        </div>
+      </div>
+
+      <!-- Score Result Banner (Hidden until graded) -->
+      <div id="exam-result-banner" class="hidden rounded-2xl p-6 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase font-bold tracking-wider text-emerald-100">채점 완료 결과</div>
+            <h3 id="exam-score-headline" class="text-2xl sm:text-3xl font-extrabold mt-1">100점 (16 / 16 정답)</h3>
+            <p id="exam-score-sub" class="text-sm text-emerald-100 mt-1">틀린 문항은 자동으로 '오답 노트' 탭에 저장되었습니다.</p>
+          </div>
+          <button onclick="switchTab('wrong')" class="px-4 py-2.5 rounded-xl bg-white text-emerald-800 font-bold text-sm shadow hover:bg-emerald-50 self-start sm:self-center">
+            오답 노트 바로가기 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="exam-questions-container" class="space-y-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="flex justify-center pt-4">
+        <button onclick="gradeExam()" class="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-base font-extrabold shadow-lg transition">
+          📝 답안 제출 및 채점하기
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: WRONG ANSWER NOTEBOOK ==================== -->
+    <section id="tab-wrong" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">나만의 약점 보완</span>
+          <h2 class="text-2xl font-extrabold mt-1">📌 자동 오답 노트</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">실전 모의고사에서 틀린 문제가 자동으로 기록됩니다. 해설을 읽고 다시 풀어 맞히면 오답 목록에서 졸업시킬 수 있습니다.</p>
+        </div>
+        <button onclick="clearWrongNotes()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 dark:bg-slate-800 dark:text-slate-300 text-sm font-semibold transition">
+          오답 노트 비우기
+        </button>
+      </div>
+
+      <div id="wrong-notes-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    고등학교 정보 · III. 알고리즘과 프로그래밍 (01. 문제 분해와 모델링 ~ 05. 함수와 라이브러리 시험 범위 맞춤형 학습 웹 앱)
+  </footer>
+
+  <!-- Custom Toast Notification (No alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium transition-all">
+  </div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'info_exam_master_v1';
+    let appState = {
+      completedUnits: { unit1: false, unit2: false, unit3: false, unit4: false, unit5: false },
+      bestScore: null,
+      wrongIds: [],
+      darkMode: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) { console.error(e); }
+      updateDashboardUI();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    // ==================== THEME & NAVIGATION ====================
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      appState.darkMode = !appState.darkMode;
+      applyTheme();
+      saveState();
+    });
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (appState.darkMode) {
+        html.classList.add('dark');
+        icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        icon.textContent = '🌙';
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-200/70');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-200/70', 'dark:hover:bg-slate-800');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== DASHBOARD & UNIT PROGRESS ====================
+    const UNIT_META = [
+      { id: 'unit1', num: '01', title: '문제 분해와 모델링', pages: '교과서 78~85쪽', desc: '문제 분석, 추상화, 표·트리·그래프 모델링 & 120 소인수분해 트리 실습', sim: '120 소인수분해 트리' },
+      { id: 'unit2', num: '02', title: '알고리즘', pages: '교과서 86~97쪽', desc: '의사 코드, 버블/선택 정렬(위인 5명 비교·교환), 순차/이진 탐색 비교', sim: '위인 5명 정렬 시뮬레이터' },
+      { id: 'unit3', num: '03', title: '프로그래밍의 이해', pages: '교과서 98~111쪽', desc: '변수명 규칙, 자료형, 연산자, 파일 입출력 순서, 2차원 리스트 인덱싱', sim: '2차원 리스트 탐색기' },
+      { id: 'unit4', num: '04', title: '제어 구조의 응용', pages: '교과서 112~125쪽', desc: '혈압 판정 if-elif-else 분기 추적 및 문자열 압축(RLE) 반복문 트레이서', sim: '혈압 & RLE 코드 트레이서' },
+      { id: 'unit5', num: '05', title: '함수와 라이브러리', pages: '교과서 126~137쪽', desc: 'def 함수 호출/반환, 모음 카운트 디버깅, Pandas 기온 데이터 분석', sim: 'Pandas & 버그 디버거' }
+    ];
+
+    function toggleUnitComplete(unitId) {
+      appState.completedUnits[unitId] = !appState.completedUnits[unitId];
+      saveState();
+      showToast(appState.completedUnits[unitId] ? '✅ 단원 학습 완료로 표시되었습니다!' : '↩ 학습 완료 표시가 해제되었습니다.');
+    }
+
+    function resetAllProgress() {
+      appState.completedUnits = { unit1: false, unit2: false, unit3: false, unit4: false, unit5: false };
+      appState.bestScore = null;
+      appState.wrongIds = [];
+      saveState();
+      renderWrongNotes();
+      showToast('모든 학습 기록과 오답 노트가 초기화되었습니다.');
+    }
+
+    function updateDashboardUI() {
+      const doneCount = Object.values(appState.completedUnits).filter(Boolean).length;
+      const pct = Math.round((doneCount / 5) * 100);
+
+      document.getElementById('header-progress-text').textContent = `${doneCount} / 5 완료`;
+      document.getElementById('dash-percent').textContent = `${pct}%`;
+      document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+      document.getElementById('dash-best-score').textContent = appState.bestScore !== null ? `${appState.bestScore}점` : '미응시';
+      document.getElementById('dash-wrong-count').textContent = `${appState.wrongIds.length}문항`;
+      document.getElementById('wrong-badge').textContent = appState.wrongIds.length;
+
+      // Update Unit complete buttons
+      UNIT_META.forEach(u => {
+        const btn = document.getElementById(`btn-complete-${u.id}`);
+        if (!btn) return;
+        if (appState.completedUnits[u.id]) {
+          btn.textContent = '✅ 학습 완료됨';
+          btn.className = 'px-4 py-2.5 rounded-xl font-semibold text-sm bg-emerald-600 text-white border border-emerald-600 shadow-sm transition self-start sm:self-center';
+        } else {
+          btn.textContent = '⬜ 학습 완료 체크';
+          btn.className = 'px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition self-start sm:self-center';
+        }
+      });
+
+      // Render dashboard unit cards
+      const container = document.getElementById('dashboard-unit-cards');
+      container.innerHTML = UNIT_META.map(u => {
+        const isDone = appState.completedUnits[u.id];
+        return `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border ${isDone ? 'border-emerald-400 dark:border-emerald-700' : 'border-slate-200 dark:border-slate-800'} p-5 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
+                  단원 ${u.num} • ${u.pages}
+                </span>
+                <span class="text-xs font-bold ${isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
+                  ${isDone ? '● 학습 완료' : '○ 미완료'}
+                </span>
+              </div>
+              <h4 class="text-lg font-bold mt-2.5 text-slate-900 dark:text-white">${u.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${u.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">⚡ ${u.sim}</span>
+              <button onclick="switchTab('${u.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-white text-xs font-semibold transition">
+                학습하기 →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== UNIT 01 INTERACTIVES ====================
+    function checkFactorTree() {
+      const answers = { 'tree-b1': 2, 'tree-b2': 2, 'tree-b3': 15, 'tree-b4': 3, 'tree-b5': 5 };
+      let correct = 0;
+      Object.entries(answers).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        const userVal = parseInt(el.value, 10);
+        if (userVal === val) {
+          correct++;
+          el.classList.remove('border-rose-500', 'border-indigo-400');
+          el.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+        } else {
+          el.classList.remove('border-emerald-500', 'border-indigo-400');
+          el.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+        }
+      });
+      const fb = document.getElementById('tree-feedback');
+      if (correct === 5) {
+        fb.innerHTML = '<span class="text-emerald-600 dark:text-emerald-400 font-bold">🎉 완벽합니다! 120 = 2 × 2 × 2 × 3 × 5</span>';
+      } else {
+        fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-bold">5개 중 ${correct}개 정답! (힌트: 60=2×30, 30=2×15, 15=3×5)</span>`;
+      }
+    }
+
+    function resetFactorTree() {
+      ['tree-b1', 'tree-b2', 'tree-b3', 'tree-b4', 'tree-b5'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.className = 'w-14 text-center py-1 rounded-lg border-2 border-indigo-400 bg-white dark:bg-slate-900 font-bold focus:outline-none';
+      });
+      document.getElementById('tree-feedback').textContent = '';
+    }
+
+    const UNIT1_OX_DATA = [
+      { q: '표, 트리, 그래프 등으로 구조화하는 작업은 [문제 분석] 단계에서 수행한다.', ans: 'X', exp: '구조화하는 작업은 [문제 분석]이 아니라 [모델링] 단계에서 수행합니다.' },
+      { q: '문제 분해 시 문제 사이의 관계나 순서를 고려하지 않고 최대한 작게 분해하는 것이 좋다.', ans: 'X', exp: '관계와 순서를 반드시 고려해야 하며, 너무 작게 분해하면 전체 맥락을 놓치고 통합이 어려워집니다.' },
+      { q: '트리는 간선과 노드를 이용해 계층적으로 데이터를 표현하며, 사이클이 발생하지 않는다.', ans: 'O', exp: '트리는 계층적 구조이고 사이클이 없으며, 그래프는 사이클이 발생할 수 있습니다.' }
+    ];
+
+    function renderUnit1OX() {
+      const container = document.getElementById('unit1-ox-list');
+      container.innerHTML = UNIT1_OX_DATA.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <p class="text-xs sm:text-sm font-medium">${idx + 1}. ${item.q}</p>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="answerUnit1OX(${idx}, 'O')" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold text-xs hover:bg-indigo-600 hover:text-white transition">O</button>
+              <button onclick="answerUnit1OX(${idx}, 'X')" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold text-xs hover:bg-indigo-600 hover:text-white transition">X</button>
+            </div>
+          </div>
+          <div id="u1-ox-fb-${idx}" class="hidden text-xs p-2 rounded-lg"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerUnit1OX(idx, choice) {
+      const item = UNIT1_OX_DATA[idx];
+      const fb = document.getElementById(`u1-ox-fb-${idx}`);
+      const isRight = choice === item.ans;
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+      fb.classList.add(isRight ? 'bg-emerald-100' : 'bg-rose-100', isRight ? 'text-emerald-800' : 'text-rose-800');
+      fb.innerHTML = `<strong>${isRight ? '정답!' : '오답!'} (정답: ${item.ans})</strong> — ${item.exp}`;
+    }
+
+    // ==================== UNIT 02 SORTING & SEARCH SIMULATORS ====================
+    // Generate exact step-by-step trace for [정약용, 문익점, 대조영, 이순신, 김유신]
+    function buildBubbleSteps() {
+      const arr = ['정약용', '문익점', '대조영', '이순신', '김유신'];
+      const steps = [{
+        arr: [...arr], compIdx: [], swapped: false, fixedFrom: 5, comp: 0, swap: 0,
+        desc: '초기 배열: [정약용, 문익점, 대조영, 이순신, 김유신] (총 비교 10회, 교환 8회 예정)'
+      }];
+      let comp = 0, swap = 0;
+      const n = arr.length;
+      for (let pass = 0; pass < n - 1; pass++) {
+        for (let j = 0; j < n - 1 - pass; j++) {
+          comp++;
+          const a = arr[j], b = arr[j + 1];
+          let swapped = false;
+          if (a.localeCompare(b, 'ko') > 0) {
+            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            swap++;
+            swapped = true;
+          }
+          steps.push({
+            arr: [...arr],
+            compIdx: [j, j + 1],
+            swapped,
+            fixedFrom: n - pass - (j === n - 2 - pass ? 1 : 0),
+            comp,
+            swap,
+            desc: `[단계 ${pass + 1}] '${a}'와 '${b}' 비교 → ${swapped ? `순서가 뒤바뀌어 교환! (누적 교환 ${swap}회)` : '순서가 맞으므로 유지'}`
+          });
+        }
+      }
+      return steps;
+    }
+
+    function buildSelectionSteps() {
+      const arr = ['정약용', '문익점', '대조영', '이순신', '김유신'];
+      const steps = [{
+        arr: [...arr], compIdx: [], swapped: false, fixedUntil: -1, comp: 0, swap: 0,
+        desc: '초기 배열: [정약용, 문익점, 대조영, 이순신, 김유신] (총 비교 10회, 교환 2회 예정)'
+      }];
+      let comp = 0, swap = 0;
+      const n = arr.length;
+      for (let i = 0; i < n - 1; i++) {
+        let minIdx = i;
+        for (let j = i + 1; j < n; j++) {
+          comp++;
+          const prevMin = arr[minIdx];
+          const cand = arr[j];
+          if (cand.localeCompare(prevMin, 'ko') < 0) {
+            minIdx = j;
+          }
+          steps.push({
+            arr: [...arr],
+            compIdx: [minIdx, j],
+            swapped: false,
+            fixedUntil: i - 1,
+            comp,
+            swap,
+            desc: `[단계 ${i + 1}] 현재 최솟값 후보 '${arr[minIdx]}'와 '${cand}' 비교 (누적 비교 ${comp}회)`
+          });
+        }
+        if (minIdx !== i) {
+          const v1 = arr[i], v2 = arr[minIdx];
+          [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+          swap++;
+          steps.push({
+            arr: [...arr],
+            compIdx: [i, minIdx],
+            swapped: true,
+            fixedUntil: i,
+            comp,
+            swap,
+            desc: `[단계 ${i + 1} 종료] 최솟값 '${v2}'와 앞자리 '${v1}' 교환! (누적 교환 ${swap}회)`
+          });
+        } else {
+          steps.push({
+            arr: [...arr],
+            compIdx: [i],
+            swapped: false,
+            fixedUntil: i,
+            comp,
+            swap,
+            desc: `[단계 ${i + 1} 종료] '${arr[i]}'가 이미 최솟값이므로 교환 없음 (누적 교환 ${swap}회)`
+          });
+        }
+      }
+      return steps;
+    }
+
+    let currentSortAlgo = 'bubble';
+    let sortSteps = buildBubbleSteps();
+    let currentSortStepIdx = 0;
+    let sortPlayTimer = null;
+
+    function setSortAlgo(algo) {
+      stopAutoPlaySort();
+      currentSortAlgo = algo;
+      sortSteps = algo === 'bubble' ? buildBubbleSteps() : buildSelectionSteps();
+      currentSortStepIdx = 0;
+
+      const bBtn = document.getElementById('sort-mode-bubble');
+      const sBtn = document.getElementById('sort-mode-selection');
+      if (algo === 'bubble') {
+        bBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow transition';
+        sBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 transition';
+      } else {
+        sBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow transition';
+        bBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 transition';
+      }
+      renderSortStep();
+    }
+
+    function renderSortStep() {
+      const st = sortSteps[currentSortStepIdx];
+      document.getElementById('sort-step-label').textContent = `${currentSortStepIdx} / ${sortSteps.length - 1}`;
+      document.getElementById('sort-comp-count').textContent = `${st.comp}회`;
+      document.getElementById('sort-swap-count').textContent = `${st.swap}회`;
+
+      let fixedCount = 0;
+      if (currentSortAlgo === 'bubble') {
+        fixedCount = 5 - st.fixedFrom;
+        if (currentSortStepIdx === sortSteps.length - 1) fixedCount = 5;
+      } else {
+        fixedCount = st.fixedUntil + 1;
+        if (currentSortStepIdx === sortSteps.length - 1) fixedCount = 5;
+      }
+      document.getElementById('sort-fixed-count').textContent = `${fixedCount}개`;
+      document.getElementById('sort-step-desc').textContent = st.desc;
+
+      const container = document.getElementById('sort-cards-container');
+      container.innerHTML = st.arr.map((name, idx) => {
+        const isComparing = st.compIdx.includes(idx);
+        const isFixed = currentSortStepIdx === sortSteps.length - 1 ||
+          (currentSortAlgo === 'bubble' ? idx >= st.fixedFrom : idx <= st.fixedUntil);
+
+        let cardClass = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100';
+        let badge = '';
+        if (isComparing && st.swapped) {
+          cardClass = 'bg-rose-100 dark:bg-rose-900/60 border-rose-500 text-rose-900 dark:text-rose-100 scale-105 shadow-md';
+          badge = '<span class="text-[10px] font-bold text-rose-600 dark:text-rose-300">교환!</span>';
+        } else if (isComparing) {
+          cardClass = 'bg-amber-100 dark:bg-amber-900/50 border-amber-500 text-amber-900 dark:text-amber-100 scale-105 shadow-md';
+          badge = '<span class="text-[10px] font-bold text-amber-700 dark:text-amber-300">비교 중</span>';
+        } else if (isFixed) {
+          cardClass = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-800 dark:text-emerald-200';
+          badge = '<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">확정</span>';
+        }
+
+        return `
+          <div class="w-24 sm:w-28 py-3.5 px-2 rounded-2xl border-2 text-center transition-all duration-200 flex flex-col items-center justify-center gap-1 ${cardClass}">
+            <span class="text-[11px] font-code text-slate-400">[${idx}]</span>
+            <span class="text-base sm:text-lg font-extrabold">${name}</span>
+            <div class="h-4">${badge}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function nextSortStep() {
+      if (currentSortStepIdx < sortSteps.length - 1) {
+        currentSortStepIdx++;
+        renderSortStep();
+      } else {
+        stopAutoPlaySort();
+      }
+    }
+
+    function prevSortStep() {
+      stopAutoPlaySort();
+      if (currentSortStepIdx > 0) {
+        currentSortStepIdx--;
+        renderSortStep();
+      }
+    }
+
+    function resetSortSim() {
+      stopAutoPlaySort();
+      currentSortStepIdx = 0;
+      renderSortStep();
+    }
+
+    function toggleAutoPlaySort() {
+      if (sortPlayTimer) {
+        stopAutoPlaySort();
+      } else {
+        if (currentSortStepIdx === sortSteps.length - 1) currentSortStepIdx = 0;
+        document.getElementById('sort-play-btn').textContent = '⏸ 일시 정지';
+        sortPlayTimer = setInterval(() => {
+          if (currentSortStepIdx < sortSteps.length - 1) {
+            currentSortStepIdx++;
+            renderSortStep();
+          } else {
+            stopAutoPlaySort();
+          }
+        }, 900);
+      }
+    }
+
+    function stopAutoPlaySort() {
+      if (sortPlayTimer) {
+        clearInterval(sortPlayTimer);
+        sortPlayTimer = null;
+      }
+      const btn = document.getElementById('sort-play-btn');
+      if (btn) btn.textContent = '▶ 자동 재생';
+    }
+
+    // Search Comparison
+    function runSearchComparison() {
+      const arr = [7, 14, 23, 35, 41, 56, 68, 78, 95];
+      const target = parseInt(document.getElementById('search-target-select').value, 10);
+
+      // Sequential
+      const seqVisited = [];
+      let seqFound = false;
+      for (let i = 0; i < arr.length; i++) {
+        seqVisited.push(arr[i]);
+        if (arr[i] === target) { seqFound = true; break; }
+      }
+
+      // Binary
+      const binVisited = [];
+      let low = 0, high = arr.length - 1, binFound = false;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        binVisited.push(arr[mid]);
+        if (arr[mid] === target) { binFound = true; break; }
+        else if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+      }
+
+      const container = document.getElementById('search-comparison-result');
+      container.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">1. 순차 탐색 (Sequential Search)</span>
+            <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">총 ${seqVisited.length}회 비교</span>
+          </div>
+          <p class="text-xs text-slate-500">비교 순서: <code class="font-bold text-slate-800 dark:text-slate-200">${seqVisited.join(' → ')}</code></p>
+          <p class="text-xs font-medium ${seqFound ? 'text-emerald-600' : 'text-rose-600'}">${seqFound ? `✅ ${seqVisited.length}번째 만에 탐색 성공!` : '❌ 끝까지 비교했으나 값 없음'}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-indigo-900 dark:text-indigo-200">2. 이진 탐색 (Binary Search)</span>
+            <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">총 ${binVisited.length}회 비교</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">중간값(mid) 비교 순서: <code class="font-bold text-indigo-700 dark:text-indigo-300">${binVisited.join(' → ')}</code></p>
+          <p class="text-xs font-medium ${binFound ? 'text-emerald-600' : 'text-rose-600'}">${binFound ? `⚡ 단 ${binVisited.length}번의 비교로 탐색 성공!` : '❌ 범위를 절반씩 줄여 탐색 종료 (값 없음)'}</p>
+        </div>
+      `;
+    }
+
+    // ==================== UNIT 03 INTERACTIVES ====================
+    const PYTHON_KEYWORDS = new Set([
+      'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class',
+      'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global',
+      'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return',
+      'try', 'while', 'with', 'yield'
+    ]);
+
+    function quickVarTest(name) {
+      document.getElementById('var-test-input').value = name;
+      validatePythonVar();
+    }
+
+    function validatePythonVar() {
+      const val = document.getElementById('var-test-input').value.trim();
+      const box = document.getElementById('var-test-result');
+      if (!val) {
+        box.innerHTML = '<span class="text-amber-600 font-semibold">변수명을 입력해 주세요.</span>';
+        return;
+      }
+      if (PYTHON_KEYWORDS.has(val)) {
+        box.innerHTML = `<span class="text-rose-600 font-bold">❌ 사용 불가 (<code>${val}</code>):</span> 파이썬 <strong>예약어(키워드)</strong>는 변수명으로 사용할 수 없습니다.`;
+        return;
+      }
+      if (/^[0-9]/.test(val)) {
+        box.innerHTML = `<span class="text-rose-600 font-bold">❌ 사용 불가 (<code>${val}</code>):</span> 변수명은 <strong>숫자로 시작</strong>할 수 없습니다.`;
+        return;
+      }
+      if (!/^[a-zA-Z_가-힣][a-zA-Z0-9_가-힣]*$/.test(val)) {
+        box.innerHTML = `<span class="text-rose-600 font-bold">❌ 사용 불가 (<code>${val}</code>):</span> 공백이나 특수문자(밑줄 <code>_</code> 제외)는 사용할 수 없습니다.`;
+        return;
+      }
+      box.innerHTML = `<span class="text-emerald-600 font-bold">✅ 사용 가능 (<code>${val}</code>):</span> 파이썬 변수명 명명 규칙을 모두 만족합니다!`;
+    }
+
+    const CODE_2D = [
+      ['A', 'B', 'C', 'D', 'E'],
+      ['F', 'G', 'H', 'I', 'J'],
+      ['K', 'L', 'M', 'N', 'O'],
+      ['P', 'Q', 'R', 'S', 'T'],
+      ['U', 'V', 'W', 'X', 'Y']
+    ];
+    let selected2DCells = [];
+
+    function render2DGrid() {
+      const table = document.getElementById('grid-2d-table');
+      let html = '<thead><tr><th class="p-1.5 text-xs text-slate-400">행\\열</th>';
+      for (let c = 0; c < 5; c++) html += `<th class="p-1.5 text-xs text-indigo-500">[${c}]열</th>`;
+      html += '</tr></thead><tbody>';
+
+      for (let r = 0; r < 5; r++) {
+        html += `<tr><td class="p-1.5 text-xs font-bold text-indigo-500">[${r}]행</td>`;
+        for (let c = 0; c < 5; c++) {
+          const isSel = selected2DCells.some(item => item.r === r && item.c === c);
+          html += `
+            <td class="p-1">
+              <button onclick="toggle2DCell(${r}, ${c})" class="w-full py-2 rounded-lg font-bold border transition ${isSel ? 'bg-indigo-600 text-white border-indigo-600 shadow' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                ${CODE_2D[r][c]}
+              </button>
+            </td>
+          `;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody>';
+      table.innerHTML = html;
+
+      if (selected2DCells.length === 0) {
+        document.getElementById('grid-2d-expr').textContent = 'print( )';
+        document.getElementById('grid-2d-output').textContent = '""';
+      } else {
+        const expr = selected2DCells.map(x => `code[${x.r}][${x.c}]`).join(' + ');
+        const out = selected2DCells.map(x => CODE_2D[x.r][x.c]).join('');
+        document.getElementById('grid-2d-expr').textContent = `print(${expr})`;
+        document.getElementById('grid-2d-output').textContent = `'${out}'`;
+      }
+    }
+
+    function toggle2DCell(r, c) {
+      selected2DCells.push({ r, c });
+      if (selected2DCells.length > 6) selected2DCells.shift();
+      render2DGrid();
+    }
+
+    function clear2DSelection() {
+      selected2DCells = [];
+      render2DGrid();
+    }
+
+    function presetSunCode() {
+      selected2DCells = [{ r: 3, c: 3 }, { r: 4, c: 0 }, { r: 2, c: 3 }];
+      render2DGrid();
+    }
+
+    // ==================== UNIT 04 TRACERS ====================
+    function setBP(a, b) {
+      document.getElementById('bp-a').value = a;
+      document.getElementById('bp-b').value = b;
+      traceBloodPressure();
+    }
+
+    function traceBloodPressure() {
+      const a = parseInt(document.getElementById('bp-a').value, 10) || 0;
+      const b = parseInt(document.getElementById('bp-b').value, 10) || 0;
+
+      let matchedBranch = 4;
+      let resultText = '고혈압';
+      let reason = '';
+
+      if (a < 120 && b < 80) {
+        matchedBranch = 1;
+        resultText = '정상 혈압';
+        reason = `a(${a}) < 120 이고 b(${b}) < 80 조건이 모두 참(True)이므로 첫 번째 if문을 실행합니다.`;
+      } else if (a >= 120 && a < 130 && b < 80) {
+        matchedBranch = 2;
+        resultText = '주의 혈압';
+        reason = `120 <= a(${a}) < 130 이고 b(${b}) < 80 조건이 모두 참(True)이므로 주의 혈압을 출력합니다.`;
+      } else if ((a >= 130 && a < 140) || (b >= 80 && b < 90)) {
+        matchedBranch = 3;
+        resultText = '고혈압 전단계';
+        reason = `연산자가 <strong>or</strong>입니다! b(${b})는 90 이상이지만, <strong>130 <= a(${a}) < 140</strong>이 참(True)이므로 전체 조건이 참이 되어 '고혈압 전단계'가 출력됩니다!`;
+      } else {
+        matchedBranch = 4;
+        resultText = '고혈압';
+        reason = `앞선 if와 elif 조건들이 모두 거짓(False)이므로 else문을 실행하여 '고혈압'을 출력합니다.`;
+      }
+
+      const lines = [
+        { num: '01', code: `a, b = ${a}, ${b}`, active: false },
+        { num: '02', code: 'if a < 120 and b < 80:', active: matchedBranch === 1 },
+        { num: '03', code: '    print("정상 혈압")', active: matchedBranch === 1 },
+        { num: '04', code: 'elif 120 <= a < 130 and b < 80:', active: matchedBranch === 2 },
+        { num: '05', code: '    print("주의 혈압")', active: matchedBranch === 2 },
+        { num: '06', code: 'elif 130 <= a < 140 or 80 <= b < 90:', active: matchedBranch === 3 },
+        { num: '07', code: '    print("고혈압 전단계")', active: matchedBranch === 3 },
+        { num: '08', code: 'else:', active: matchedBranch === 4 },
+        { num: '09', code: '    print("고혈압")', active: matchedBranch === 4 }
+      ];
+
+      document.getElementById('bp-code-view').innerHTML = lines.map(l => `
+        <div class="px-2 py-0.5 rounded ${l.active ? 'code-line-active text-amber-300 font-bold' : 'text-slate-300'}">
+          <span class="text-slate-500 mr-2">${l.num}</span>${l.code}
+        </div>
+      `).join('');
+
+      document.getElementById('bp-explanation').innerHTML = `
+        <div class="font-bold text-indigo-800 dark:text-indigo-200 text-base">실행 결과: "${resultText}"</div>
+        <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${reason}</p>
+      `;
+    }
+
+    function initRLETracer() {
+      const x = document.getElementById('rle-input-select').value;
+      let result = '';
+      let cnt = 1;
+      const rows = [];
+
+      for (let i = 1; i < x.length; i++) {
+        let action = '';
+        if (x[i] === x[i - 1]) {
+          cnt = cnt + 1;
+          action = '같음 → cnt + 1';
+        } else {
+          result = result + x[i - 1] + String(cnt);
+          cnt = 1;
+          action = '다름 → (가) 실행, cnt=1';
+        }
+        if (i === x.length - 1) {
+          result = result + x[i] + String(cnt);
+          action += ' + 마지막(나) 실행';
+        }
+        rows.push({
+          i,
+          pair: `'${x[i - 1]}' vs '${x[i]}'`,
+          action,
+          cnt,
+          result: `"${result}"`
+        });
+      }
+
+      document.getElementById('rle-trace-tbody').innerHTML = rows.map(r => `
+        <tr>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">${r.i}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700">${r.pair}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 text-xs">${r.action}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-600 dark:text-indigo-400">${r.cnt}</td>
+          <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600 dark:text-emerald-400">${r.result}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== UNIT 05 INTERACTIVES ====================
+    let vowelMode = 'bug';
+
+    function setVowelMode(mode) {
+      vowelMode = mode;
+      const bugBtn = document.getElementById('bug-mode-wrong');
+      const fixBtn = document.getElementById('bug-mode-fixed');
+      const codeLine = document.getElementById('vowel-bug-line');
+
+      if (mode === 'bug') {
+        bugBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold';
+        fixBtn.className = 'px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 font-bold';
+        codeLine.className = 'bg-rose-500/30 text-rose-200 px-1 rounded font-bold';
+        codeLine.textContent = 'for char in vowels:   # ① 문제의 버그 줄!';
+      } else {
+        fixBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold';
+        bugBtn.className = 'px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 font-bold';
+        codeLine.className = 'bg-emerald-500/30 text-emerald-200 px-1 rounded font-bold';
+        codeLine.textContent = 'for char in s:        # ① 올바르게 수정됨!';
+      }
+      runVowelDebugger();
+    }
+
+    function runVowelDebugger() {
+      const s = document.getElementById('vowel-test-str').value;
+      const vowels = 'aeiouAEIOU';
+      let count = 0;
+      const targetStr = vowelMode === 'bug' ? vowels : s;
+      for (const ch of targetStr) {
+        if (vowels.includes(ch)) count++;
+      }
+
+      const out = document.getElementById('vowel-debug-output');
+      if (vowelMode === 'bug') {
+        out.innerHTML = `
+          <div class="text-rose-600 dark:text-rose-400 font-bold">출력 결과: 모음의 개수: ${count} (오류!)</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">입력 문자열 <code>"${s}"</code>가 아니라 <code>vowels("aeiouAEIOU")</code> 자체를 순회하므로 무엇을 입력하든 항상 <strong>10</strong>이 출력됩니다!</p>
+        `;
+      } else {
+        out.innerHTML = `
+          <div class="text-emerald-600 dark:text-emerald-400 font-bold">출력 결과: 모음의 개수: ${count} (정상!)</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">매개변수 <code>s</code>(<code>"${s}"</code>)의 각 문자를 순회하며 모음 여부를 정확히 카운트했습니다.</p>
+        `;
+      }
+    }
+
+    const SAMPLE_TEMP_DATA = [
+      { day: '2024-01-15', temp: -5.2 },
+      { day: '2024-02-10', temp: 1.8 },
+      { day: '2024-02-28', temp: 6.4 },
+      { day: '2024-03-12', temp: 12.1 }
+    ];
+
+    function setPandasStep(step) {
+      document.querySelectorAll('.pd-step-btn').forEach((btn, idx) => {
+        if (idx + 1 === step) {
+          btn.className = 'pd-step-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white';
+        } else {
+          btn.className = 'pd-step-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        }
+      });
+
+      const codeBox = document.getElementById('pandas-step-code');
+      const tableBox = document.getElementById('pandas-table-container');
+
+      let rows = [];
+      if (step === 1) {
+        codeBox.textContent = 'df = pd.read_csv("temp.csv")  # 원본 데이터프레임 생성';
+        rows = SAMPLE_TEMP_DATA;
+      } else if (step === 2) {
+        codeBox.textContent = 'df["day"] = df["day"].str[5:]  # 5번 인덱스부터 끝까지 슬라이싱 ("2024-" 제거)';
+        rows = SAMPLE_TEMP_DATA.map(r => ({ day: r.day.slice(5), temp: r.temp }));
+      } else if (step === 3) {
+        codeBox.textContent = 'df1 = df[df["day"] <= "02-28"]  # 2월 28일 이하 데이터만 필터링 ("03-12" 제외)';
+        rows = SAMPLE_TEMP_DATA.map(r => ({ day: r.day.slice(5), temp: r.temp })).filter(r => r.day <= '02-28');
+      } else {
+        codeBox.textContent = 'a = df1[df1["temp"] == df1["temp"].min()]  |  b = df1[df1["temp"] == df1["temp"].max()]';
+        rows = [
+          { day: '01-15 (최솟값 a)', temp: -5.2 },
+          { day: '02-28 (최댓값 b)', temp: 6.4 }
+        ];
+      }
+
+      tableBox.innerHTML = `
+        <table class="w-full text-xs sm:text-sm text-center border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800 font-code">
+              <th class="p-2 border border-slate-200 dark:border-slate-700">day</th>
+              <th class="p-2 border border-slate-200 dark:border-slate-700">temp</th>
+            </tr>
+          </thead>
+          <tbody class="font-code divide-y divide-slate-200 dark:divide-slate-800">
+            ${rows.map(r => `
+              <tr>
+                <td class="p-2 border border-slate-200 dark:border-slate-700">${r.day}</td>
+                <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">${r.temp}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // ==================== PRACTICE EXAM (16 QUESTIONS: UNITS 01~05 ONLY) ====================
+    const EXAM_QUESTIONS = [
+      {
+        id: 'q1',
+        unit: '01. 문제 분해와 모델링',
+        question: '다음 중 [문제 분석] 단계에서 수행해야 하는 작업이 아닌 것은?',
+        options: [
+          '① 문제의 현재 상태와 목표 상태 정의하기',
+          '② 문제 해결을 위한 요구 사항 파악하기',
+          '③ 문제 해결 시 지켜야 할 제약 조건 파악하기',
+          '④ 문제를 표, 트리, 그래프 등으로 구조화하기',
+          '⑤ 핵심 요소를 추출하기 위한 문제 상황 이해하기'
+        ],
+        answer: 3,
+        explanation: '표, 트리, 그래프 등으로 구조화하는 작업은 [문제 분석]이 아니라 [모델링] 단계에서 수행합니다.'
+      },
+      {
+        id: 'q2',
+        unit: '01. 문제 분해와 모델링',
+        question: '추상화와 문제 분해에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          '① 추상화란 복잡한 문제를 단순화하는 것이다.',
+          '② 문제 분해와 핵심 요소 추출, 모델링 등이 추상화 과정에 포함된다.',
+          '③ 문제 해결 목적에 따라 핵심 요소를 추출하는 기준이 달라질 수 있다.',
+          '④ 문제 분해 시 문제 사이의 관계나 순서를 고려하지 않고 최대한 작게 분해하는 것이 좋다.',
+          '⑤ 지하철 노선도는 효율적으로 이동 경로를 파악할 수 있도록 복잡한 지리 정보를 추상화한 사례이다.'
+        ],
+        answer: 3,
+        explanation: '문제 분해 시 문제 사이의 관계나 순서를 반드시 고려해야 하며, 너무 작게 분해하면 전체 맥락을 놓치고 해답을 다시 통합하기 어렵습니다.'
+      },
+      {
+        id: 'q3',
+        unit: '01. 문제 분해와 모델링',
+        question: '간선과 노드를 이용하여 데이터를 표현하며, 계층적 데이터를 표현하기에 적합하고 사이클이 발생하지 않는 모델링 방법은?',
+        options: [
+          '① 표',
+          '② 트리',
+          '③ 그래프',
+          '④ 순서도',
+          '⑤ 의사 코드'
+        ],
+        answer: 1,
+        explanation: '노드와 간선을 사용하는 모델링은 트리와 그래프이며, 그중 계층적 구조이고 사이클이 없는 것은 트리입니다.'
+      },
+      {
+        id: 'q4',
+        unit: '02. 알고리즘',
+        question: '알고리즘에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          '① 수행 시간이 짧을수록 효율적인 알고리즘이다.',
+          '② 기억 장소의 사용량이 적을수록 효율적인 알고리즘이다.',
+          '③ 알고리즘은 문제 해결을 위한 절차나 방법을 의미한다.',
+          '④ 필요에 따라 순차, 선택, 반복 구조를 중첩하여 알고리즘을 설계할 수 있다.',
+          '⑤ 의사 코드로 알고리즘을 표현할 때 특정 프로그래밍 언어의 문법을 정확히 지켜야 한다.'
+        ],
+        answer: 4,
+        explanation: '의사 코드(Pseudo-code)는 특정 프로그래밍 언어의 문법을 엄격하게 따르지 않으므로 비전공자도 쉽게 이해할 수 있습니다.'
+      },
+      {
+        id: 'q5',
+        unit: '02. 알고리즘',
+        question: '5명의 위인 [정약용, 문익점, 대조영, 이순신, 김유신]을 오름차순으로 정렬할 때, 버블 정렬과 선택 정렬의 총 교환 횟수를 바르게 짝지은 것은? (비교 횟수는 모두 10회)',
+        options: [
+          '① 버블 정렬: 8회, 선택 정렬: 2회',
+          '② 버블 정렬: 10회, 선택 정렬: 4회',
+          '③ 버블 정렬: 6회, 선택 정렬: 2회',
+          '④ 버블 정렬: 8회, 선택 정렬: 4회',
+          '⑤ 버블 정렬: 2회, 선택 정렬: 8회'
+        ],
+        answer: 0,
+        explanation: '버블 정렬은 단계별로 4회+2회+1회+1회 = 총 8회 교환이 발생하며, 선택 정렬은 1단계와 2단계에서 각각 1회씩 총 2회만 교환이 발생합니다.'
+      },
+      {
+        id: 'q6',
+        unit: '02. 알고리즘',
+        question: '다음 두 탐색 알고리즘 (가), (나)의 설명으로 옳은 것은?\n• (가): 정렬된 데이터에서만 탐색이 가능하며, 데이터 수가 많아져도 탐색 시간이 선형으로 증가하지 않는다.\n• (나): 정렬되지 않은 데이터에서도 탐색이 가능하며, 데이터 수가 많아지면 탐색 시간이 선형으로 증가한다.',
+        options: [
+          '① (가) 순차 탐색, (나) 이진 탐색',
+          '② (가) 이진 탐색, (나) 순차 탐색',
+          '③ (가) 버블 탐색, (나) 선택 탐색',
+          '④ (가) 순차 탐색, (나) 해싱',
+          '⑤ (가) 선형 탐색, (나) 이진 탐색'
+        ],
+        answer: 1,
+        explanation: '(가)는 정렬이 필수적이고 탐색 범위를 절반씩 줄이는 이진 탐색, (나)는 처음부터 차례로 비교하는 순차 탐색입니다.'
+      },
+      {
+        id: 'q7',
+        unit: '03. 프로그래밍의 이해',
+        question: '다음 중 파이썬에서 사용할 수 있는 변수명끼리 바르게 짝지은 것은?',
+        options: [
+          '① if, 221B',
+          '② 221B, LOL',
+          '③ LOL, phone_number',
+          '④ if, phone_number',
+          '⑤ 221B, phone_number'
+        ],
+        answer: 2,
+        explanation: 'if는 파이썬 예약어이므로 불가하고, 221B는 숫자로 시작하므로 불가합니다. LOL과 phone_number는 사용 가능합니다.'
+      },
+      {
+        id: 'q8',
+        unit: '03. 프로그래밍의 이해',
+        question: '다음 데이터와 파이썬 자료형의 연결이 옳지 않은 것은?',
+        options: [
+          '① False — 불형(bool)',
+          '② 165.7 — 실수형(float)',
+          '③ 345100 — 정수형(int)',
+          '④ "01012345678" — 정수형(int)',
+          '⑤ "Hello" — 문자열(str)'
+        ],
+        answer: 3,
+        explanation: '"01012345678"은 큰따옴표로 감싸져 있으므로 숫자가 아닌 문자열(str) 자료형입니다.'
+      },
+      {
+        id: 'q9',
+        unit: '03. 프로그래밍의 이해',
+        question: '키보드로 나이를 입력받아 18세 이상이면 True, 미만이면 False를 출력하는 코드의 빈칸에 알맞은 것은?\n\nage = int(input())\nprint( [   빈칸   ] )',
+        options: [
+          '① age > 18',
+          '② age >= 18',
+          '③ age == 18',
+          '④ age <= 18',
+          '⑤ age != 18'
+        ],
+        answer: 1,
+        explanation: '18세 "이상"은 18을 포함하므로 비교 연산자 >= 를 사용하여 age >= 18 로 작성합니다.'
+      },
+      {
+        id: 'q10',
+        unit: '03. 프로그래밍의 이해',
+        question: '"안녕!"을 파일에 쓰는 프로그램을 작성하기 위해 다음 명령어들을 실행 순서대로 올바르게 나열한 것은?\n(가) f.close()   (나) f.write("안녕!")   (다) f = open("hello.txt", "w")',
+        options: [
+          '① (가) - (나) - (다)',
+          '② (나) - (다) - (가)',
+          '③ (다) - (가) - (나)',
+          '④ (다) - (나) - (가)',
+          '⑤ (나) - (가) - (다)'
+        ],
+        answer: 3,
+        explanation: '파일 입출력은 open()으로 파일 열기 → write()로 내용 쓰기 → close()로 파일 닫기 순서로 진행됩니다.'
+      },
+      {
+        id: 'q11',
+        unit: '03. 프로그래밍의 이해',
+        question: '다음 2차원 리스트 프로그램의 실행 결과로 옳은 것은?',
+        code: `code = [['A', 'B', 'C', 'D', 'E'],
+        ['F', 'G', 'H', 'I', 'J'],
+        ['K', 'L', 'M', 'N', 'O'],
+        ['P', 'Q', 'R', 'S', 'T'],
+        ['U', 'V', 'W', 'X', 'Y']]
+print(code[3][3] + code[4][0] + code[2][3])`,
+        options: [
+          '① CAT',
+          '② DOG',
+          '③ SUN',
+          '④ SEA',
+          '⑤ TRY'
+        ],
+        answer: 2,
+        explanation: '인덱스는 0부터 시작합니다. code[3][3]은 "S", code[4][0]은 "U", code[2][3]은 "N"이므로 결합 결과는 "SUN"입니다.'
+      },
+      {
+        id: 'q12',
+        unit: '04. 제어 구조의 응용',
+        question: '다음 혈압 판정 프로그램에서 입력값과 출력 결과의 연결이 옳지 않은 것은?',
+        code: `a, b = map(int, input().split())
+if a < 120 and b < 80:
+    print("정상 혈압")
+elif 120 <= a < 130 and b < 80:
+    print("주의 혈압")
+elif 130 <= a < 140 or 80 <= b < 90:
+    print("고혈압 전단계")
+else:
+    print("고혈압")`,
+        options: [
+          '① 입력: 110 75 → 정상 혈압',
+          '② 입력: 128 80 → 고혈압 전단계',
+          '③ 입력: 135 88 → 고혈압 전단계',
+          '④ 입력: 139 92 → 고혈압',
+          '⑤ 입력: 140 105 → 고혈압'
+        ],
+        answer: 3,
+        explanation: '139 92를 입력하면 6행의 elif 조건이 or로 연결되어 있어 130 <= 139 < 140이 참이 되므로 "고혈압"이 아니라 "고혈압 전단계"가 출력됩니다.'
+      },
+      {
+        id: 'q13',
+        unit: '04. 제어 구조의 응용',
+        question: '영문 문자열을 연속적으로 반복되는 문자와 개수로 압축(aaabbbbc → a3b4c1)하는 코드의 (가), (나)에 들어갈 명령문으로 옳은 것은?',
+        code: `x = input()
+result = ""
+cnt = 1
+for i in range(1, len(x)):
+    if x[i] == x[i-1]:
+        cnt = cnt + 1
+    else:
+        result = ( 가 )
+        cnt = 1
+    if i == (len(x) - 1):
+        result = ( 나 )
+print(result)`,
+        options: [
+          '① (가) result + x[i] + str(cnt), (나) result + x[i-1] + str(cnt)',
+          '② (가) result + x[i-1] + str(cnt), (나) result + x[i] + str(cnt)',
+          '③ (가) x[i-1] + str(cnt), (나) x[i] + str(cnt)',
+          '④ (가) result + str(cnt), (나) result + str(cnt)',
+          '⑤ (가) result + x[i-1], (나) result + x[i]'
+        ],
+        answer: 1,
+        explanation: 'else문에서는 이전 문자(x[i-1])가 끝났으므로 result + x[i-1] + str(cnt)를 누적하고, 문자열의 마지막 인덱스에서는 현재 문자(x[i])를 누적합니다.'
+      },
+      {
+        id: 'q14',
+        unit: '05. 함수와 라이브러리',
+        question: '두 정수를 입력받아 합을 반환하는 함수 ft를 호출하여 출력하려 할 때, (가)에 들어갈 명령문으로 알맞은 것은?',
+        code: `a = int(input())
+b = int(input())
+def ft(i, j):
+    k = i + j
+    return k
+
+( 가 )
+print(s)`,
+        options: [
+          '① ft()',
+          '② ft(i, j)',
+          '③ ft(a, b, c)',
+          '④ k = ft(i, j)',
+          '⑤ s = ft(a, b)'
+        ],
+        answer: 4,
+        explanation: '입력받은 인수 a, b를 전달하여 함수 ft(a, b)를 호출하고, 반환값을 변수 s에 저장해야 print(s)가 정상 출력됩니다.'
+      },
+      {
+        id: 'q15',
+        unit: '05. 함수와 라이브러리',
+        question: '주어진 문자열 s에서 모음의 개수를 세는 함수에서 올바르게 동작하지 않는 코드 줄은?',
+        code: `01 def count_vowels(s):
+02     vowels = "aeiouAEIOU"
+03     count = 0
+04     for char in vowels:      # ①
+05         if char in vowels:   # ②
+06             count += 1       # ③
+07     return count             # ④`,
+        options: [
+          '① 04행: for char in vowels:',
+          '② 05행: if char in vowels:',
+          '③ 06행: count += 1',
+          '④ 07행: return count',
+          '⑤ 오류 없음'
+        ],
+        answer: 0,
+        explanation: '04행에서 vowels가 아니라 매개변수로 전달받은 문자열 s를 순회하도록 for char in s: 로 수정해야 합니다.'
+      },
+      {
+        id: 'q16',
+        unit: '05. 함수와 라이브러리',
+        question: '다음 pandas 데이터 분석 코드에 대한 설명으로 옳지 않은 것은?',
+        code: `01 import pandas as pd
+02 df = pd.read_csv("temp.csv")                 # ①
+03 df["day"] = df["day"].str[5:]                # ②
+04 df1 = df[df["day"] <= "02-28"]               # ③
+05 a = df1[df1["temp"] == df1["temp"].min()]    # ④
+06 b = df1[df1["temp"] == df1["temp"].max()]    # ⑤
+07 print(a, b)`,
+        options: [
+          '① ①: CSV 파일을 읽어 데이터프레임을 생성한다.',
+          '② ②: day 컬럼 문자열에서 6번 인덱스부터 추출한다.',
+          '③ ③: day 컬럼에서 2월 28일 이하의 행을 필터링한다.',
+          '④ ④: temp 컬럼의 최솟값을 가진 행을 추출한다.',
+          '⑤ ⑤: temp 컬럼의 최댓값을 가진 행을 추출한다.'
+        ],
+        answer: 1,
+        explanation: 'df["day"].str[5:]는 6번 인덱스가 아니라 5번 인덱스(6번째 문자)부터 끝까지 추출하는 슬라이싱입니다.'
+      }
+    ];
+
+    let userExamAnswers = {};
+    let isExamGraded = false;
+
+    function renderExamQuestions() {
+      const container = document.getElementById('exam-questions-container');
+      container.innerHTML = EXAM_QUESTIONS.map((q, qIdx) => {
+        const selected = userExamAnswers[q.id];
+        let statusBadge = '';
+        if (isExamGraded) {
+          if (selected === q.answer) {
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 text-xs font-bold">⭕ 정답</span>';
+          } else {
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200 text-xs font-bold">❌ 오답</span>';
+          }
+        }
+
+        return `
+          <div id="exam-card-${q.id}" class="bg-white dark:bg-slate-900 p-6 rounded-2xl border ${isExamGraded ? (selected === q.answer ? 'border-emerald-400 dark:border-emerald-700' : 'border-rose-400 dark:border-rose-700') : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">
+                문항 ${qIdx + 1} • ${q.unit}
+              </span>
+              ${statusBadge}
+            </div>
+            <p class="font-bold text-base text-slate-900 dark:text-white whitespace-pre-line leading-relaxed">${q.question}</p>
+            ${q.code ? `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-code text-xs sm:text-sm overflow-x-auto leading-relaxed">${q.code}</pre>` : ''}
+            <div class="space-y-2">
+              ${q.options.map((opt, oIdx) => {
+                let btnStyle = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+                if (isExamGraded) {
+                  if (oIdx === q.answer) {
+                    btnStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100 font-bold';
+                  } else if (oIdx === selected && selected !== q.answer) {
+                    btnStyle = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100 font-bold';
+                  }
+                } else if (selected === oIdx) {
+                  btnStyle = 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-600 text-indigo-900 dark:text-indigo-100 font-bold';
+                }
+
+                return `
+                  <button onclick="selectExamOption('${q.id}', ${oIdx})" class="w-full text-left p-3.5 rounded-xl border text-sm transition ${btnStyle}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${isExamGraded ? `
+              <div class="p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <strong class="text-indigo-700 dark:text-indigo-300">💡 정답 및 해설 (정답: ${q.answer + 1}번):</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectExamOption(qId, optIdx) {
+      if (isExamGraded) return;
+      userExamAnswers[qId] = optIdx;
+      renderExamQuestions();
+    }
+
+    function gradeExam() {
+      isExamGraded = true;
+      let correctCount = 0;
+      const newWrongs = new Set(appState.wrongIds);
+
+      EXAM_QUESTIONS.forEach(q => {
+        if (userExamAnswers[q.id] === q.answer) {
+          correctCount++;
+          newWrongs.delete(q.id);
+        } else {
+          newWrongs.add(q.id);
+        }
+      });
+
+      const score = Math.round((correctCount / EXAM_QUESTIONS.length) * 100);
+      if (appState.bestScore === null || score > appState.bestScore) {
+        appState.bestScore = score;
+      }
+      appState.wrongIds = Array.from(newWrongs);
+      saveState();
+
+      const banner = document.getElementById('exam-result-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('exam-score-headline').textContent = `${score}점 (${correctCount} / ${EXAM_QUESTIONS.length} 정답)`;
+      document.getElementById('exam-score-sub').textContent = appState.wrongIds.length > 0
+        ? `틀린 ${EXAM_QUESTIONS.length - correctCount}문항이 오답 노트에 자동 저장되었습니다.`
+        : '축하합니다! 모든 문항을 완벽하게 맞혔습니다!';
+
+      renderExamQuestions();
+      renderWrongNotes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`채점 완료! 점수: ${score}점`);
+    }
+
+    function resetExam() {
+      userExamAnswers = {};
+      isExamGraded = false;
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      renderExamQuestions();
+      showToast('모의고사가 초기화되었습니다.');
+    }
+
+    // ==================== WRONG ANSWER NOTEBOOK ====================
+    function renderWrongNotes() {
+      const container = document.getElementById('wrong-notes-container');
+      const wrongQuestions = EXAM_QUESTIONS.filter(q => appState.wrongIds.includes(q.id));
+
+      if (wrongQuestions.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-10 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <div class="text-4xl">🎉</div>
+            <h3 class="text-lg font-bold">현재 저장된 오답 문항이 없습니다!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">실전 모의고사를 응시하면 틀린 문항이 이곳에 자동으로 정리됩니다.</p>
+            <button onclick="switchTab('exam')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">실전 모의고사 풀러 가기</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = wrongQuestions.map(q => `
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-rose-300 dark:border-rose-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 text-xs font-bold">${q.unit}</span>
+            <button onclick="removeWrongNote('${q.id}')" class="text-xs px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 font-bold hover:bg-emerald-200">
+              ✓ 이해 완료 (목록에서 제거)
+            </button>
+          </div>
+          <p class="font-bold text-base whitespace-pre-line">${q.question}</p>
+          ${q.code ? `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-code text-xs overflow-x-auto">${q.code}</pre>` : ''}
+          <div class="space-y-1.5 text-sm">
+            ${q.options.map((opt, idx) => `
+              <div class="p-2.5 rounded-xl border ${idx === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 font-bold text-emerald-800 dark:text-emerald-200' : 'border-slate-200 dark:border-slate-800 text-slate-500'}">
+                ${opt}
+              </div>
+            `).join('')}
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs sm:text-sm">
+            <strong>📌 핵심 해설:</strong> ${q.explanation}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeWrongNote(qId) {
+      appState.wrongIds = appState.wrongIds.filter(id => id !== qId);
+      saveState();
+      renderWrongNotes();
+      showToast('오답 노트에서 해당 문항을 완료 처리했습니다!');
+    }
+
+    function clearWrongNotes() {
+      appState.wrongIds = [];
+      saveState();
+      renderWrongNotes();
+      showToast('오답 노트를 모두 비웠습니다.');
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      updateDashboardUI();
+      switchTab('dashboard');
+
+      // Init all interactive labs
+      renderUnit1OX();
+      renderSortStep();
+      runSearchComparison();
+      render2DGrid();
+      traceBloodPressure();
+      initRLETracer();
+      runVowelDebugger();
+      setPandasStep(1);
+      renderExamQuestions();
+      renderWrongNotes();
+    });
+  </script>
+</body>
+</html>
